@@ -1,0 +1,16 @@
+<resources>
+    <string name="app_name">FF Sensitivity Hub</string>
+    <string name="hero_title">FREE FIRE\nSENSITIVITY HUB</string>
+    <string name="creator_branding">BY TGRNOTOM</string>
+    <string name="app_tagline">YOUR DEVICE. YOUR SETTINGS. YOUR GAME.</string>
+    <string name="cta_start_now">Start Now</string>
+    <string name="cta_search_phone">Search your phone</string>
+    <string name="cta_sign_in_google">Continue with Google</string>
+    <string name="disclaimer_non_affiliation">Unofficial community tool by TGRNOTOM. Not affiliated with or endorsed by Garena.</string>
+    <string name="disclaimer_starting_point">Suggested starting points only — not guaranteed headshot settings. Fine-tune in Training Grounds.</string>
+    <string name="nav_home">Home</string>
+    <string name="nav_finder">Finder</string>
+    <string name="nav_community">Community</string>
+    <string name="nav_saved">Saved</string>
+    <string name="nav_profile">Profile</string>
+</resources>

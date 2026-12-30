@@ -1,0 +1,6 @@
+{
+  "name": "FF Sensitivity Hub",
+  "description": "Free Fire Sensitivity Hub by TGRNOTOM: discover suggested sensitivity settings tailored to your phone model, RAM, refresh rate, and touch response.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

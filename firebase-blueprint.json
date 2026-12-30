@@ -1,0 +1,202 @@
+{
+  "entities": {
+    "UserProfile": {
+      "title": "User Profile",
+      "description": "Private authenticated player profile and device preferences.",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string", "description": "Firebase Auth UID of the user." },
+        "displayName": { "type": "string", "description": "Display name shown in profile and posts." },
+        "email": { "type": "string", "description": "User email (PII restricted to owner and admin)." },
+        "photoUrl": { "type": "string", "description": "Optional avatar URL." },
+        "selectedDeviceId": { "type": "string", "description": "Last selected phone model document ID." },
+        "selectedRamGb": { "type": "integer", "description": "Last selected RAM tier in GB." },
+        "createdAt": { "type": "string", "format": "date-time", "description": "Server timestamp on creation (FieldValue.serverTimestamp())." },
+        "updatedAt": { "type": "string", "format": "date-time", "description": "Server timestamp on update (FieldValue.serverTimestamp())." }
+      },
+      "required": ["userId", "displayName", "createdAt", "updatedAt"]
+    },
+    "SavedProfile": {
+      "title": "Saved Sensitivity Profile",
+      "description": "A user-saved Free Fire suggested sensitivity starting profile.",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string" },
+        "label": { "type": "string" },
+        "deviceId": { "type": "string" },
+        "deviceName": { "type": "string" },
+        "brand": { "type": "string" },
+        "ramGb": { "type": "integer" },
+        "refreshRateHz": { "type": "integer" },
+        "touchSamplingHz": { "type": "integer" },
+        "playstyle": { "type": "string", "enum": ["BALANCED", "RUSHER", "ONE_TAP", "SNIPER"] },
+        "general": { "type": "integer" },
+        "redDot": { "type": "integer" },
+        "scope2x": { "type": "integer" },
+        "scope4x": { "type": "integer" },
+        "sniperScope": { "type": "integer" },
+        "freeLook": { "type": "integer" },
+        "notes": { "type": "string" },
+        "favorite": { "type": "boolean" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": [
+        "userId", "label", "deviceId", "deviceName", "brand", "ramGb",
+        "refreshRateHz", "touchSamplingHz", "playstyle",
+        "general", "redDot", "scope2x", "scope4x", "sniperScope", "freeLook",
+        "favorite", "createdAt", "updatedAt"
+      ]
+    },
+    "DeviceSpec": {
+      "title": "Device Specification",
+      "description": "Admin-managed verified smartphone specification entry.",
+      "type": "object",
+      "properties": {
+        "brand": { "type": "string" },
+        "model": { "type": "string" },
+        "ramOptionsGb": { "type": "array" },
+        "refreshRateHz": { "type": "integer" },
+        "touchSamplingHz": { "type": "integer" },
+        "screenInches": { "type": "number" },
+        "chipset": { "type": "string" },
+        "dpiHint": { "type": "integer" },
+        "baseGeneralOffset": { "type": "integer" },
+        "releaseYear": { "type": "integer" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": [
+        "brand", "model", "ramOptionsGb", "refreshRateHz", "touchSamplingHz",
+        "screenInches", "chipset", "dpiHint", "baseGeneralOffset", "releaseYear",
+        "createdAt", "updatedAt"
+      ]
+    },
+    "CommunityPost": {
+      "title": "Community Post",
+      "description": "Player-shared sensitivity starting point post.",
+      "type": "object",
+      "properties": {
+        "authorId": { "type": "string" },
+        "authorName": { "type": "string" },
+        "deviceName": { "type": "string" },
+        "brand": { "type": "string" },
+        "ramGb": { "type": "integer" },
+        "playstyle": { "type": "string", "enum": ["BALANCED", "RUSHER", "ONE_TAP", "SNIPER"] },
+        "title": { "type": "string" },
+        "body": { "type": "string" },
+        "general": { "type": "integer" },
+        "redDot": { "type": "integer" },
+        "scope2x": { "type": "integer" },
+        "scope4x": { "type": "integer" },
+        "sniperScope": { "type": "integer" },
+        "freeLook": { "type": "integer" },
+        "likesCount": { "type": "integer" },
+        "commentsCount": { "type": "integer" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": [
+        "authorId", "authorName", "deviceName", "brand", "ramGb", "playstyle",
+        "title", "body", "general", "redDot", "scope2x", "scope4x", "sniperScope",
+        "freeLook", "likesCount", "commentsCount", "createdAt", "updatedAt"
+      ]
+    },
+    "PostLike": {
+      "title": "Post Like",
+      "description": "Individual user like marker under a community post.",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string" },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["userId", "createdAt"]
+    },
+    "PostComment": {
+      "title": "Post Comment",
+      "description": "Comment on a community post.",
+      "type": "object",
+      "properties": {
+        "authorId": { "type": "string" },
+        "authorName": { "type": "string" },
+        "body": { "type": "string" },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["authorId", "authorName", "body", "createdAt"]
+    },
+    "DeviceSubmission": {
+      "title": "Device Submission",
+      "description": "User-submitted phone model request for admin review.",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string" },
+        "authorName": { "type": "string" },
+        "brand": { "type": "string" },
+        "model": { "type": "string" },
+        "ramGb": { "type": "integer" },
+        "refreshRateHz": { "type": "integer" },
+        "touchSamplingHz": { "type": "integer" },
+        "notes": { "type": "string" },
+        "status": { "type": "string", "enum": ["PENDING", "APPROVED", "REJECTED"] },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": [
+        "userId", "authorName", "brand", "model", "ramGb", "refreshRateHz",
+        "touchSamplingHz", "status", "createdAt", "updatedAt"
+      ]
+    },
+    "AppContent": {
+      "title": "App Content Config",
+      "description": "Admin-editable announcement and featured tips displayed on the hub.",
+      "type": "object",
+      "properties": {
+        "headline": { "type": "string" },
+        "announcement": { "type": "string" },
+        "featuredTip": { "type": "string" },
+        "creatorNote": { "type": "string" },
+        "updatedBy": { "type": "string" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["headline", "announcement", "featuredTip", "creatorNote", "updatedBy", "updatedAt"]
+    }
+  },
+  "firestore": {
+    "/users/{userId}": {
+      "schema": { "$ref": "#/entities/UserProfile" },
+      "description": "Owner-isolated user profile document."
+    },
+    "/users/{userId}/savedProfiles/{profileId}": {
+      "schema": { "$ref": "#/entities/SavedProfile" },
+      "description": "Owner-isolated saved Free Fire sensitivity profiles."
+    },
+    "/admins/{userId}": {
+      "schema": "object",
+      "description": "Trusted administrator UID allowlist."
+    },
+    "/devices/{deviceId}": {
+      "schema": { "$ref": "#/entities/DeviceSpec" },
+      "description": "Shared device catalog entries added or tuned by admins."
+    },
+    "/communityPosts/{postId}": {
+      "schema": { "$ref": "#/entities/CommunityPost" },
+      "description": "Shared community sensitivity posts."
+    },
+    "/communityPosts/{postId}/likes/{userId}": {
+      "schema": { "$ref": "#/entities/PostLike" },
+      "description": "Per-user like marker for a community post."
+    },
+    "/communityPosts/{postId}/comments/{commentId}": {
+      "schema": { "$ref": "#/entities/PostComment" },
+      "description": "Comments under a community post."
+    },
+    "/deviceSubmissions/{submissionId}": {
+      "schema": { "$ref": "#/entities/DeviceSubmission" },
+      "description": "User-submitted phone model suggestions reviewed by admins."
+    },
+    "/appContent/{docId}": {
+      "schema": { "$ref": "#/entities/AppContent" },
+      "description": "Admin-managed app announcements and featured tips."
+    }
+  }
+}
